@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+<link rel="icon" type="image/png" href="img/tabicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Lustria&family=Vollkorn&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div id="transitionOverlay" class="smooth-fade"></div>
+  <header class="header">
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="img/logo-removebg-preview.png" alt="Logo" class="main-logo">
+    </a>
+  </div>
+
+  <div class="header-right">
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+  <section class="hero">
+    <img src="img/train.gif" alt="Background" class="hero-bg">
+
+    <div class="hero-content-bottom">
+        <div class="meta-info">2001 &nbsp; ADVENTURE &nbsp; ANIME</div>
+        
+        <p class="hero-p">
+            A hidden realm where spirits roam freely, stories are born, 
+            and ancient folklore comes alive beyond the human world.
+        </p>
+    </div>
+</section>
+
+  <div class="side-menu" id="sideMenu">
+  <div class="close-btn" id="closeBtn">×</div>
+  <nav class="menu-links">
+    <a href="about.html">ABOUT</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="folklore.html">FOLKLORE ORIGIN</a>
+    <a href="character.html">CHARACTER</a>
+    <a href="guidebook.html">SPIRIT WORLD GUIDEBOOK</a>
+  </nav>
+</div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <footer class="footer">
+        <p>"Once you've met someone, you never really forget them."</p>
+        <p style="font-size: 10px; margin-top: 10px; opacity: 0.5;">© Spirited Away. All Rights Reserved.</p>
+    </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const sideMenu = document.getElementById("sideMenu");
+    const closeBtn = document.getElementById("closeBtn");
+    const overlay = document.getElementById("overlay");
+
+    menuBtn.onclick = () => {
+      sideMenu.classList.add("open");
+      overlay.classList.add("show");
+    };
+
+    closeBtn.onclick = closeMenu;
+    overlay.onclick = closeMenu;
+
+    function closeMenu() {
+      sideMenu.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('page-loaded');
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+
+        if (!link || !link.href || link.target === '_blank' || 
+            link.href.includes('#') || !link.href.startsWith(window.location.origin)) 
+            {
+            return;
+        }
+        e.preventDefault();
+        const targetUrl = link.href;
+        document.body.classList.remove('page-loaded');
+        document.body.classList.add('page-exiting');
+        setTimeout(() => {
+            window.location.href = targetUrl;
+        }, 800);
+    });
+});
+
+  </script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
